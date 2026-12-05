@@ -32,6 +32,18 @@ python3 sim/passbudget.py
 
 ## Contributing
 
-The open problems are issues labelled `good first issue` and `help wanted`. Comment on one to take it, or open an issue for a new target or implementation. Every result needs the implementation's repository and commit, the compiler and flags, and for cycles the board, clock and cache state.
+The open problems are in the [Issues tab](https://github.com/Quantumx-fn/ZqBench/issues):
+
+| # | Problem | Label |
+|---|---|---|
+| [1](https://github.com/Quantumx-fn/ZqBench/issues/1) | ML-DSA verification, stack and code size on the Cortex-M4F | good first issue |
+| [2](https://github.com/Quantumx-fn/ZqBench/issues/2) | LMS verification, stack and code size on the Cortex-M4F | good first issue |
+| [3](https://github.com/Quantumx-fn/ZqBench/issues/3) | A results table from results/*.json | good first issue |
+| [4](https://github.com/Quantumx-fn/ZqBench/issues/4) | New target, SPARC LEON3 under QEMU | help wanted |
+| [5](https://github.com/Quantumx-fn/ZqBench/issues/5) | First cycle counts on a real Cortex-M4F or M7 board | help wanted |
+| [6](https://github.com/Quantumx-fn/ZqBench/issues/6) | SLH-DSA verification stack on a small core | help wanted |
+| [7](https://github.com/Quantumx-fn/ZqBench/issues/7) | Simulator, one signed manifest versus one signature per command | good first issue |
+
+Comment on one to take it, or open an issue for a new target or implementation. Every result needs the implementation's repository and commit, the compiler and flags, and for cycles the board, clock and cache state.
 
 ZqBench is maintained by the Zorqa team at QuantumX. Apache License 2.0.
