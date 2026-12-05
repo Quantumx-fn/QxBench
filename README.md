@@ -14,13 +14,13 @@ make test
 
 This builds the harness self test for an Arm Cortex-M4F (QEMU `mps2-an386`) and a 32 bit RISC-V (QEMU `virt`) and runs both. Each prints one JSON line per measurement and ends with `selftest passed`.
 
+You need `arm-none-eabi-gcc` with newlib, `riscv64-unknown-elf-gcc` with picolibc, `qemu-system-arm` and `qemu-system-riscv32`. The Makefile lists the Ubuntu packages.
+
 New to the field? Start with the simulator. It needs only Python 3 and shows what each signature scheme costs a satellite pass:
 
 ```
 python3 sim/passbudget.py
 ```
-
-You need `arm-none-eabi-gcc` with newlib, `riscv64-unknown-elf-gcc` with picolibc, `qemu-system-arm` and `qemu-system-riscv32`. The Makefile lists the Ubuntu packages.
 
 ## What is here
 
