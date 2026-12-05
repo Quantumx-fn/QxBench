@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Quantumx-fn/ZqBench/results/schema.json",
+  "title": "ZqBench result",
+  "description": "One measurement of one signature verification case on one target. Submit results as a JSON array of these records, one file per target and implementation, under results/.",
+  "type": "object",
+  "required": ["target", "case", "stack_bytes", "cycles", "algorithm", "implementation", "toolchain"],
+  "additionalProperties": false,
+  "properties": {
+    "target": {
+      "type": "string",
+      "description": "Processor and board, such as cortex-m4f-qemu-mps2-an386 or leon3-gr712rc. QEMU targets end in the QEMU machine name."
+    },
+    "case": {
+      "type": "string",
+      "description": "What was measured, such as verify, verify-tampered or keygen."
+    },
+    "stack_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Peak stack of the call, from the harness."
+    },
+    "cycles": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Cycles of the call on a real core, median of at least ten runs. Null under QEMU, which does not model timing."
+    },
+    "clock_hz": {
+      "type": ["integer", "null"],
+      "description": "Core clock during the run. Required when cycles is not null."
+    },
+    "algorithm": {
+      "type": "string",
+      "enum": ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87", "SLH-DSA-SHA2-128s", "SLH-DSA-SHAKE-128s", "SLH-DSA-SHA2-256s", "SLH-DSA-SHAKE-256s", "LMS", "HSS", "XMSS", "XMSS-MT", "ECDSA-P256", "ECDSA-P384", "Ed25519"],
+      "description": "The signature scheme. Classical schemes are here as the baseline."
+    },
+    "parameters": {
+      "type": "string",
+      "description": "Parameter set where the algorithm name does not fix it, such as LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W8."
+    },
+    "implementation": {
+      "type": "object",
+      "required": ["source", "revision"],
+      "properties": {
+        "source": { "type": "string", "description": "Public repository URL of the implementation." },
+        "revision": { "type": "string", "description": "Commit or release measured." }
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "required": ["compiler", "flags"],
+      "properties": {
+        "compiler": { "type": "string", "description": "Compiler and version, such as arm-none-eabi-gcc 10.3.1." },
+        "flags": { "type": "string" }
+      }
+    },
+    "code_bytes": {
+      "type": ["integer", "null"],
+      "description": "Text size of the verification path alone, when it can be separated from the harness."
+    },
+    "caches": {
+      "type": ["string", "null"],
+      "description": "Instruction and data cache state on a real board, such as icache on, dcache off."
+    },
+    "notes": { "type": "string" }
+  }
+}
