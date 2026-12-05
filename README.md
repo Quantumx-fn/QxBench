@@ -1,8 +1,8 @@
-# ZqBench
+# QxBench
 
 How much does it cost a spacecraft to check a post quantum signature?
 
-ZqBench measures signature verification on the processors satellites fly: code size, RAM, peak stack and, on real boards, cycles. It uses public implementations only, and every number comes with the code, compiler and flags that produced it.
+QxBench measures signature verification on the processors satellites fly: code size, RAM, peak stack and, on real boards, cycles. It uses public implementations only, and every number comes with the code, compiler and flags that produced it.
 
 The project, why it exists and how to contribute are explained at **https://zorqa.space/open-source**.
 
@@ -32,18 +32,18 @@ python3 sim/passbudget.py
 
 ## Contributing
 
-The open problems are in the [Issues tab](https://github.com/Quantumx-fn/ZqBench/issues):
+The open problems are in the [Issues tab](https://github.com/Quantumx-fn/QxBench/issues):
 
 | # | Problem | Label |
 |---|---|---|
-| [1](https://github.com/Quantumx-fn/ZqBench/issues/1) | ML-DSA verification, stack and code size on the Cortex-M4F | good first issue |
-| [2](https://github.com/Quantumx-fn/ZqBench/issues/2) | LMS verification, stack and code size on the Cortex-M4F | good first issue |
-| [3](https://github.com/Quantumx-fn/ZqBench/issues/3) | A results table from results/*.json | good first issue |
-| [4](https://github.com/Quantumx-fn/ZqBench/issues/4) | New target, SPARC LEON3 under QEMU | help wanted |
-| [5](https://github.com/Quantumx-fn/ZqBench/issues/5) | First cycle counts on a real Cortex-M4F or M7 board | help wanted |
-| [6](https://github.com/Quantumx-fn/ZqBench/issues/6) | SLH-DSA verification stack on a small core | help wanted |
-| [7](https://github.com/Quantumx-fn/ZqBench/issues/7) | Simulator, one signed manifest versus one signature per command | good first issue |
+| [1](https://github.com/Quantumx-fn/QxBench/issues/1) | ML-DSA verification, stack and code size on the Cortex-M4F | good first issue |
+| [2](https://github.com/Quantumx-fn/QxBench/issues/2) | LMS verification, stack and code size on the Cortex-M4F | good first issue |
+| [3](https://github.com/Quantumx-fn/QxBench/issues/3) | A results table from results/*.json | good first issue |
+| [4](https://github.com/Quantumx-fn/QxBench/issues/4) | New target, SPARC LEON3 under QEMU | help wanted |
+| [5](https://github.com/Quantumx-fn/QxBench/issues/5) | First cycle counts on a real Cortex-M4F or M7 board | help wanted |
+| [6](https://github.com/Quantumx-fn/QxBench/issues/6) | SLH-DSA verification stack on a small core | help wanted |
+| [7](https://github.com/Quantumx-fn/QxBench/issues/7) | Simulator, one signed manifest versus one signature per command | good first issue |
 
 Comment on one to take it, or open an issue for a new target or implementation. Every result needs the implementation's repository and commit, the compiler and flags, and for cycles the board, clock and cache state.
 
-ZqBench is maintained by the Zorqa team at QuantumX. Apache License 2.0.
+QxBench is maintained by the Zorqa team at QuantumX. Apache License 2.0.

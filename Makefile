@@ -1,4 +1,4 @@
-# ZqBench: post quantum signature verification on spacecraft processors.
+# QxBench: post quantum signature verification on spacecraft processors.
 #
 #   make test   build the harness self test for every target and run it in QEMU
 #   make all    build only

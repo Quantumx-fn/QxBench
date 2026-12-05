@@ -24,7 +24,7 @@ void Reset_Handler(void) {
     __asm__ volatile("dsb\n\tisb");
     initialise_monitor_handles();
     __libc_init_array();
-    static char name[] = "zqbench";
+    static char name[] = "qxbench";
     static char *argv[] = {name, 0};
     exit(main(1, argv));
 }

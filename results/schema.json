@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Quantumx-fn/ZqBench/results/schema.json",
-  "title": "ZqBench result",
+  "$id": "https://github.com/Quantumx-fn/QxBench/results/schema.json",
+  "title": "QxBench result",
   "description": "One measurement of one signature verification case on one target. Submit results as a JSON array of these records, one file per target and implementation, under results/.",
   "type": "object",
   "required": ["target", "case", "stack_bytes", "cycles", "algorithm", "implementation", "toolchain"],

@@ -1,5 +1,5 @@
 /*
- * ZqBench harness: measures the peak stack and, on real hardware, the cycles
+ * QxBench harness: measures the peak stack and, on real hardware, the cycles
  * one call takes, and prints each measurement as one JSON line that matches
  * results/schema.json.
  *
@@ -9,8 +9,8 @@
  * Cycles need a real core: build with -DBENCH_CYCLES to read the Cortex-M DWT
  * counter or the RISC-V mcycle counter. Without it the cycle field is null.
  */
-#ifndef ZQBENCH_H
-#define ZQBENCH_H
+#ifndef QXBENCH_H
+#define QXBENCH_H
 
 #include <stdint.h>
 

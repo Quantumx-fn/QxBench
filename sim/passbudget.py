@@ -14,7 +14,7 @@ what that does to a pass, for each scheme.
 
 Sizes come from the standards (FIPS 204, FIPS 205, RFC 8554, RFC 8391,
 FIPS 186). Verification time is only shown when you give measured cycles,
-from a ZqBench results file or --cycles; this tool never guesses it.
+from a QxBench results file or --cycles; this tool never guesses it.
 Python 3.8 or later, standard library only.
 """
 
@@ -62,7 +62,7 @@ def main(argv=None):
     ap.add_argument("--efficiency", type=float, default=0.8, help="share of the link left for payload after framing and coding (default 0.8)")
     ap.add_argument("--pass-minutes", type=float, default=8.0, help="usable minutes of one pass (default 8)")
     ap.add_argument("--commands", type=int, default=20, help="separately signed commands sent in one pass (default 20)")
-    ap.add_argument("--results", help="a ZqBench results file with measured verify cycles")
+    ap.add_argument("--results", help="a QxBench results file with measured verify cycles")
     ap.add_argument("--cycles", action="append", default=[], metavar="ALG=N", help="measured verify cycles for one algorithm, for example ML-DSA-65=1500000")
     ap.add_argument("--clock-mhz", type=float, help="core clock the cycles were measured at")
     a = ap.parse_args(argv)
