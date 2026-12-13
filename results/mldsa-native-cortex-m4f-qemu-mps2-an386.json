@@ -1,0 +1,206 @@
+[
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify",
+    "stack_bytes": 29980,
+    "cycles": null,
+    "algorithm": "ML-DSA-44",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=44; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8670,
+    "notes": "examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 3 (testPassed). The signature must verify (returns 0). code_bytes: .text (7262) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify-tampered",
+    "stack_bytes": 29980,
+    "cycles": null,
+    "algorithm": "ML-DSA-44",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=44; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8670,
+    "notes": "examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 3 (testPassed). Same signature with the lowest bit of byte 0 (in c~) flipped; must be rejected with MLD_ERR_INVALID_SIGNATURE. A wrong c~ is caught only by the final comparison, so the whole verification runs. code_bytes: .text (7262) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify",
+    "stack_bytes": 45388,
+    "cycles": null,
+    "algorithm": "ML-DSA-65",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=65; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8778,
+    "notes": "examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 32 (testPassed). The signature must verify (returns 0). code_bytes: .text (7370) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify-tampered",
+    "stack_bytes": 45388,
+    "cycles": null,
+    "algorithm": "ML-DSA-65",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=65; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8778,
+    "notes": "examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 32 (testPassed). Same signature with the lowest bit of byte 0 (in c~) flipped; must be rejected with MLD_ERR_INVALID_SIGNATURE. A wrong c~ is caught only by the final comparison, so the whole verification runs. code_bytes: .text (7370) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify",
+    "stack_bytes": 65792,
+    "cycles": null,
+    "algorithm": "ML-DSA-87",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=87; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8484,
+    "notes": "STACK SATURATED: 65792 bytes is the harness cap (64 KiB WINDOW plus 256-byte GUARD in harness/bench.c), so this under-reports the true peak, which is at least 68800 bytes per mldsa-native's MLD_TOTAL_ALLOC_87_VERIFY. examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 63 (testPassed). The signature must verify (returns 0). code_bytes: .text (7076) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify-tampered",
+    "stack_bytes": 65792,
+    "cycles": null,
+    "algorithm": "ML-DSA-87",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=87; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8484,
+    "notes": "STACK SATURATED: 65792 bytes is the harness cap (64 KiB WINDOW plus 256-byte GUARD in harness/bench.c), so this under-reports the true peak, which is at least 68800 bytes per mldsa-native's MLD_TOTAL_ALLOC_87_VERIFY. examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 63 (testPassed). Same signature with the lowest bit of byte 0 (in c~) flipped; must be rejected with MLD_ERR_INVALID_SIGNATURE. A wrong c~ is caught only by the final comparison, so the whole verification runs. code_bytes: .text (7076) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify",
+    "stack_bytes": 11172,
+    "cycles": null,
+    "algorithm": "ML-DSA-44",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=44 -DMLD_CONFIG_REDUCE_RAM; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8180,
+    "notes": "examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API, plus MLD_CONFIG_REDUCE_RAM; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 3 (testPassed). The signature must verify (returns 0). code_bytes: .text (6772) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify-tampered",
+    "stack_bytes": 11172,
+    "cycles": null,
+    "algorithm": "ML-DSA-44",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=44 -DMLD_CONFIG_REDUCE_RAM; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8180,
+    "notes": "examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API, plus MLD_CONFIG_REDUCE_RAM; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 3 (testPassed). Same signature with the lowest bit of byte 0 (in c~) flipped; must be rejected with MLD_ERR_INVALID_SIGNATURE. A wrong c~ is caught only by the final comparison, so the whole verification runs. code_bytes: .text (6772) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify",
+    "stack_bytes": 12244,
+    "cycles": null,
+    "algorithm": "ML-DSA-65",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=65 -DMLD_CONFIG_REDUCE_RAM; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8052,
+    "notes": "examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API, plus MLD_CONFIG_REDUCE_RAM; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 32 (testPassed). The signature must verify (returns 0). code_bytes: .text (6644) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify-tampered",
+    "stack_bytes": 12244,
+    "cycles": null,
+    "algorithm": "ML-DSA-65",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=65 -DMLD_CONFIG_REDUCE_RAM; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8052,
+    "notes": "examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API, plus MLD_CONFIG_REDUCE_RAM; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 32 (testPassed). Same signature with the lowest bit of byte 0 (in c~) flipped; must be rejected with MLD_ERR_INVALID_SIGNATURE. A wrong c~ is caught only by the final comparison, so the whole verification runs. code_bytes: .text (6644) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify",
+    "stack_bytes": 14564,
+    "cycles": null,
+    "algorithm": "ML-DSA-87",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=87 -DMLD_CONFIG_REDUCE_RAM; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8062,
+    "notes": "examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API, plus MLD_CONFIG_REDUCE_RAM; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 63 (testPassed). The signature must verify (returns 0). code_bytes: .text (6654) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify-tampered",
+    "stack_bytes": 14564,
+    "cycles": null,
+    "algorithm": "ML-DSA-87",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 16.2.0 (Arch Repository), newlib 4.6.0 nano, binutils 2.47",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -DMLD_CONFIG_FILE=\"mldsa_config.h\" -DMLD_CONFIG_PARAMETER_SET=87 -DMLD_CONFIG_REDUCE_RAM; link: --specs=nano.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 8062,
+    "notes": "examples/mldsa_config.h: MLD_CONFIG_NO_KEYPAIR_API, MLD_CONFIG_NO_SIGN_API, plus MLD_CONFIG_REDUCE_RAM; portable C, no native backends; one library build per parameter set. Pure ML-DSA, external interface, ACVP-Server v1.1.0.44 ML-DSA-sigVer-FIPS204 tcId 63 (testPassed). Same signature with the lowest bit of byte 0 (in c~) flipped; must be rejected with MLD_ERR_INVALID_SIGNATURE. A wrong c~ is caught only by the final comparison, so the whole verification runs. code_bytes: .text (6654) plus .rodata (1408) of the mldsa-native object kept by the linker after --gc-sections, read from the linker map with tools/codesize.py (make mldsa-size); the library is built as its own object, so only verify and what it calls remain. Excludes memcpy and memset, which come from newlib-nano. Under QEMU 11.1.4, so cycles are null."
+  }
+]
