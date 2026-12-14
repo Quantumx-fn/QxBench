@@ -10,8 +10,7 @@
 extern char BENCH_FLOOR[];
 
 #define PAINT 0xA5u
-#define WINDOW (64u * 1024u) /* most stack one measurement looks at */
-#define GUARD 256u           /* left alone below the caller's frame */
+#define GUARD 256u /* left alone below the caller's frame */
 
 #if defined(BENCH_CYCLES) && defined(__arm__)
 #define DEMCR (*(volatile uint32_t *)0xE000EDFCu)
@@ -40,13 +39,13 @@ void bench_init(void) {}
 static uint8_t *paint(void) {
     uint8_t *top = (uint8_t *)__builtin_frame_address(0) - GUARD;
     uint8_t *floor = (uint8_t *)BENCH_FLOOR;
-    if (top - floor > (long)WINDOW) floor = top - WINDOW;
+    if (top - floor > (long)BENCH_WINDOW) floor = top - BENCH_WINDOW;
     for (volatile uint8_t *p = floor; p < top; p++) *p = PAINT;
     return floor;
 }
 
 bench_result bench_run(const char *name, bench_fn fn, void *arg) {
-    bench_result r = {name, 0, 0, 0};
+    bench_result r = {name, 0, 0, 0, 0};
     uint8_t *top = (uint8_t *)__builtin_frame_address(0) - GUARD;
     uint8_t *floor = paint();
     uint32_t start = cycles_now();
@@ -55,6 +54,7 @@ bench_result bench_run(const char *name, bench_fn fn, void *arg) {
     uint8_t *p = floor;
     while (p < top && *p == PAINT) p++;
     r.stack_bytes = (uint32_t)(top - p) + GUARD;
+    r.saturated = p == floor; /* not one painted byte left untouched */
 #ifdef BENCH_CYCLES
     r.cycles = end - start; /* unsigned difference survives one wrap */
     r.has_cycles = 1;

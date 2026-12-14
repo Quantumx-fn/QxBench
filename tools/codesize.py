@@ -8,8 +8,10 @@ Sums the input sections of that object the linker kept, after
 --gc-sections dropped what nothing calls, by kind: code (.text*), read only
 data (.rodata*), initialised data (.data*), zeroed data (.bss*), and debug
 information and attributes, which are not loaded. The first line printed
-is code plus read only data, the flash the object takes for itself;
-functions it pulls in from the C library are not counted.
+is code_bytes as results/schema.json defines it, the kept .text alone; the
+second gives every kind, so .rodata, the rest of the flash the object takes
+for itself, is there too. Functions it pulls in from the C library are not
+counted.
 Standard library only.
 """
 
@@ -74,7 +76,7 @@ def main(argv):
     if not found:
         print(f"{obj}: not found in {path}")
         return 1
-    print(f"code_bytes {totals['text'] + totals['rodata']}")
+    print(f"code_bytes {totals['text']}")
     print(" ".join(f"{k} {v}" for k, v in totals.items()))
     return 0
 

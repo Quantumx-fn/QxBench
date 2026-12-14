@@ -14,6 +14,12 @@
 
 #include <stdint.h>
 
+/* The most stack below the caller that one measurement paints and scans, in
+ * bytes. Build with -DBENCH_WINDOW=<bytes> to look deeper. */
+#ifndef BENCH_WINDOW
+#define BENCH_WINDOW (64u * 1024u)
+#endif
+
 typedef void (*bench_fn)(void *arg);
 
 typedef struct {
@@ -21,6 +27,8 @@ typedef struct {
     uint32_t stack_bytes; /* deepest stack the call used, in bytes */
     uint32_t cycles;      /* valid only when has_cycles is 1 */
     int has_cycles;
+    int saturated; /* 1 when the call used the whole painted window, so
+                      stack_bytes is only a lower bound */
 } bench_result;
 
 /* Starts the cycle counter where the build enables one. Call once at boot. */

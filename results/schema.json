@@ -38,6 +38,11 @@
       "type": "string",
       "description": "Parameter set where the algorithm name does not fix it, such as LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W8."
     },
+    "build": {
+      "type": "string",
+      "enum": ["default", "reduce-ram"],
+      "description": "Which build of the implementation was measured, where it offers more than one: default, or reduce-ram for its low RAM option, such as MLD_CONFIG_REDUCE_RAM in mldsa-native."
+    },
     "implementation": {
       "type": "object",
       "required": ["source", "revision"],

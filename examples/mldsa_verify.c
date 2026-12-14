@@ -10,6 +10,7 @@
  * signature. A wrong c~ passes every early check and is only caught by the
  * final comparison, so the tampered case runs the whole verification too.
  *
+ * A stack figure that saturates the harness's window also counts as a failure.
  * Ends with "mldsa_verify passed" or "mldsa_verify FAILED".
  */
 #include <stdio.h>
@@ -29,10 +30,11 @@
 #define VARIANT ""
 #endif
 
-/* The deepest stack harness/bench.c can see: WINDOW plus GUARD. A call that
- * goes deeper is reported at this figure, so a result at or near it is only
- * a lower bound. */
-#define HARNESS_STACK_CAP (64u * 1024u + 256u)
+/* The deepest stack harness/bench.c can see: BENCH_WINDOW (see bench.h; the
+ * Makefile sets it for this example) plus the harness's 256-byte GUARD. A
+ * call that goes deeper is reported at this figure and flagged as saturated,
+ * which this example treats as a failure. */
+#define HARNESS_STACK_CAP (BENCH_WINDOW + 256u)
 #define NEAR_CAP 1024u
 
 /* mldsa_native.h drops its own naming macros at its end, so name the
@@ -59,15 +61,22 @@ static void run_verify(void *p) {
 static uint8_t tampered[MLDSA_SIG_LEN];
 
 static int check(const bench_result *r, int ret, int want, const char *what) {
+    int ok = 1;
     bench_print(BENCH_TARGET, r);
     if (r->stack_bytes + NEAR_CAP >= HARNESS_STACK_CAP)
         printf("warning: %s stack %lu bytes is at or near the harness cap of %u bytes; the true peak may be higher\n",
                r->name, (unsigned long)r->stack_bytes, HARNESS_STACK_CAP);
+    if (r->saturated) {
+        printf("%s: stack saturated: the call used the whole painted window, so %lu bytes is only a lower bound; "
+               "build with a larger BENCH_WINDOW (now %u bytes)\n",
+               r->name, (unsigned long)r->stack_bytes, (unsigned)BENCH_WINDOW);
+        ok = 0;
+    }
     if (ret != want) {
         printf("%s: returned %d, expected %d (%s)\n", r->name, ret, want, what);
-        return 0;
+        ok = 0;
     }
-    return 1;
+    return ok;
 }
 
 int main(int argc, char **argv) {
