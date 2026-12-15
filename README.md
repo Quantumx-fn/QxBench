@@ -39,13 +39,14 @@ The open problems are in the [Issues tab](https://github.com/Quantumx-fn/QxBench
 
 | # | Problem | Label |
 |---|---|---|
-| [1](https://github.com/Quantumx-fn/QxBench/issues/1) | ML-DSA verification, stack and code size on the Cortex-M4F | good first issue |
 | [2](https://github.com/Quantumx-fn/QxBench/issues/2) | LMS verification, stack and code size on the Cortex-M4F | good first issue |
 | [3](https://github.com/Quantumx-fn/QxBench/issues/3) | A results table from results/*.json | good first issue |
 | [4](https://github.com/Quantumx-fn/QxBench/issues/4) | New target, SPARC LEON3 under QEMU | help wanted |
 | [5](https://github.com/Quantumx-fn/QxBench/issues/5) | First cycle counts on a real Cortex-M4F or M7 board | help wanted |
 | [6](https://github.com/Quantumx-fn/QxBench/issues/6) | SLH-DSA verification stack on a small core | help wanted |
 | [7](https://github.com/Quantumx-fn/QxBench/issues/7) | Simulator, one signed manifest versus one signature per command | good first issue |
+
+The first one, ML-DSA verification on the Cortex-M4F, was solved in [#8](https://github.com/Quantumx-fn/QxBench/pull/8) and its numbers are in `results/`.
 
 Comment on one to take it, or open an issue for a new target or implementation. Every result needs the implementation's repository and commit, the compiler and flags, and for cycles the board, clock and cache state.
 
