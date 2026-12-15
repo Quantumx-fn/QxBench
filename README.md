@@ -14,6 +14,8 @@ make test
 
 This builds the harness self test for an Arm Cortex-M4F (QEMU `mps2-an386`) and a 32 bit RISC-V (QEMU `virt`) and runs both. Each prints one JSON line per measurement and ends with `selftest passed`.
 
+It also builds and runs ML-DSA verification on the Cortex-M4F with [mldsa-native](https://github.com/pq-code-package/mldsa-native), once per parameter set, each ending with `mldsa_verify passed`. The first build fetches mldsa-native at a pinned commit into `build/`, so it needs `git` and network access.
+
 You need `arm-none-eabi-gcc` with newlib, `riscv64-unknown-elf-gcc` with picolibc, `qemu-system-arm` and `qemu-system-riscv32`. The Makefile lists the Ubuntu packages.
 
 New to the field? Start with the simulator. It needs only Python 3 and shows what each signature scheme costs a satellite pass:
@@ -27,6 +29,7 @@ python3 sim/passbudget.py
 * `harness/` measures one call: peak stack by stack painting, and cycles from the core's counter when built with `BENCH_CYCLES=1` on a real board.
 * `targets/` has the startup code and memory maps for each board.
 * `examples/selftest.c` checks the harness on a new target before any other number from it is trusted.
+* `examples/mldsa_verify.c` measures ML-DSA verification of a NIST ACVP vector, and the rejection of the same signature with one bit flipped. `make mldsa-size` prints the flash the verify path takes, using `tools/codesize.py`.
 * `results/schema.json` is the format results are submitted in, and `tools/validate.py` checks a file against it.
 * `sim/passbudget.py` shows how much of a ground station pass signatures take, per scheme and link rate.
 

@@ -4,8 +4,8 @@ Checks result files against results/schema.json before a pull request.
 
     python3 tools/validate.py results/*.json
 
-Covers the required fields, their types, the algorithm names and the rule
-that cycles need a clock. Standard library only.
+Covers the required fields, their types, the algorithm and build names and
+the rule that cycles need a clock. Standard library only.
 """
 
 import json
@@ -16,6 +16,7 @@ SCHEMA = json.loads((pathlib.Path(__file__).resolve().parent.parent / "results" 
 PROPS = SCHEMA["properties"]
 REQUIRED = SCHEMA["required"]
 ALGORITHMS = set(PROPS["algorithm"]["enum"])
+BUILDS = set(PROPS["build"]["enum"])
 
 
 def problems(r):
@@ -37,6 +38,8 @@ def problems(r):
             out.append("cycles need clock_hz")
     if "algorithm" in r and r["algorithm"] not in ALGORITHMS:
         out.append(f"algorithm {r['algorithm']!r} is not one of the schema's names")
+    if "build" in r and (not isinstance(r["build"], str) or r["build"] not in BUILDS):
+        out.append(f"build {r['build']!r} is not one of {sorted(BUILDS)}")
     impl = r.get("implementation", {})
     if not isinstance(impl, dict) or not impl.get("source") or not impl.get("revision"):
         out.append("implementation needs source and revision")
