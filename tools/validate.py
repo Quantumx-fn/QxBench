@@ -12,7 +12,8 @@ import json
 import pathlib
 import sys
 
-SCHEMA = json.loads((pathlib.Path(__file__).resolve().parent.parent / "results" / "schema.json").read_text(encoding="utf-8"))
+SCHEMA_PATH = pathlib.Path(__file__).resolve().parent.parent / "results" / "schema.json"
+SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 PROPS = SCHEMA["properties"]
 REQUIRED = SCHEMA["required"]
 ALGORITHMS = set(PROPS["algorithm"]["enum"])
@@ -55,6 +56,8 @@ def main(paths):
         return 2
     bad = 0
     for p in paths:
+        if pathlib.Path(p).resolve() == SCHEMA_PATH:
+            continue
         try:
             data = json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as e:
