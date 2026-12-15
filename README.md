@@ -18,11 +18,29 @@ It also builds and runs ML-DSA verification on the Cortex-M4F with [mldsa-native
 
 You need `arm-none-eabi-gcc` with newlib, `riscv64-unknown-elf-gcc` with picolibc, `qemu-system-arm` and `qemu-system-riscv32`. The Makefile lists the Ubuntu packages.
 
+On Arch Linux the RISC-V compiler and picolibc have other names, so pass them to make.
+
+```
+make test RV_CC=riscv64-elf-gcc RV_SPECS=--specs=/usr/riscv64-elf/lib/picolibc.specs
+```
+
 New to the field? Start with the simulator. It needs only Python 3 and shows what each signature scheme costs a satellite pass:
 
 ```
 python3 sim/passbudget.py
 ```
+
+## First results
+
+ML-DSA verification with [mldsa-native](https://github.com/pq-code-package/mldsa-native) v2.1.0 on the Cortex-M4F (QEMU `mps2-an386`, GCC `-Os`), built for verification only. Stack is the peak during one verification, and code is the `.text` the verify path keeps.
+
+| Parameter set | Stack, default | Stack, `MLD_CONFIG_REDUCE_RAM` | Code, default | Code, `MLD_CONFIG_REDUCE_RAM` |
+|---|---|---|---|---|
+| ML-DSA-44 | 29,980 B | 11,172 B | 7,262 B | 6,772 B |
+| ML-DSA-65 | 45,388 B | 12,244 B | 7,370 B | 6,644 B |
+| ML-DSA-87 | 74,340 B | 14,564 B | 7,076 B | 6,654 B |
+
+Measured by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https://github.com/Quantumx-fn/QxBench/pull/8). The full records, with every flag, are in `results/`. Cycle counts need a real board, which is [issue 5](https://github.com/Quantumx-fn/QxBench/issues/5).
 
 ## What is here
 
@@ -46,7 +64,7 @@ The open problems are in the [Issues tab](https://github.com/Quantumx-fn/QxBench
 | [6](https://github.com/Quantumx-fn/QxBench/issues/6) | SLH-DSA verification stack on a small core | help wanted |
 | [7](https://github.com/Quantumx-fn/QxBench/issues/7) | Simulator, one signed manifest versus one signature per command | good first issue |
 
-The first one, ML-DSA verification on the Cortex-M4F, was solved in [#8](https://github.com/Quantumx-fn/QxBench/pull/8) and its numbers are in `results/`.
+The first one, ML-DSA verification on the Cortex-M4F, was solved by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https://github.com/Quantumx-fn/QxBench/pull/8). Its numbers are under First results.
 
 Comment on one to take it, or open an issue for a new target or implementation. Every result needs the implementation's repository and commit, the compiler and flags, and for cycles the board, clock and cache state.
 
