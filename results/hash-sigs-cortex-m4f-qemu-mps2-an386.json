@@ -1,0 +1,78 @@
+[
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify",
+    "stack_bytes": 1160,
+    "cycles": null,
+    "algorithm": "LMS",
+    "parameters": "LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W8",
+    "build": "default",
+    "implementation": {
+      "source": "https://github.com/cisco/hash-sigs",
+      "revision": "commit 77688282cbfc0070f5355efeae8d2ea2f57b9168"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 10.3.1 (Ubuntu 15:10.3-2021.07-4), binutils 2.38",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/hash-sigs -DLMS_OTS_W=8 -DBENCH_TARGET='\"cortex-m4f-qemu-mps2-an386\"' -DBENCH_FLOOR=end -T targets/cortex-m4f/mps2-an386.ld -nostartfiles --specs=nano.specs --specs=rdimon.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 1934,
+    "notes": "Cisco hash-sigs built for LMS verification only (lm_validate_signature from lm_verify.c, lm_common.c, lm_ots_verify.c, lm_ots_common.c, hash.c, sha256.c, endian.c, hss_zeroize.c) with built-in pure C SHA-256 (USE_OPENSSL=0 in sha256.h); library objects compiled with -Wno-sign-compare and linked with -r into build/lms-cortex-m4f.o. Deterministic RFC 8554 vector from tools/lms_vectors.py; signature must verify (lm_validate_signature returns true). code_bytes: .text only kept from build/lms-cortex-m4f.o after --gc-sections, read from the linker map with tools/codesize.py (make lms-size). Also keeps 283 bytes of .rodata, 0 .data, 0 .bss; excludes memcpy, memcmp and memset from newlib-nano. Stack painted over the default 64 KiB window (BENCH_WINDOW) and not saturated. Under QEMU 6.2.0, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify-tampered",
+    "stack_bytes": 1160,
+    "cycles": null,
+    "algorithm": "LMS",
+    "parameters": "LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W8",
+    "build": "default",
+    "implementation": {
+      "source": "https://github.com/cisco/hash-sigs",
+      "revision": "commit 77688282cbfc0070f5355efeae8d2ea2f57b9168"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 10.3.1 (Ubuntu 15:10.3-2021.07-4), binutils 2.38",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/hash-sigs -DLMS_OTS_W=8 -DBENCH_TARGET='\"cortex-m4f-qemu-mps2-an386\"' -DBENCH_FLOOR=end -T targets/cortex-m4f/mps2-an386.ld -nostartfiles --specs=nano.specs --specs=rdimon.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 1934,
+    "notes": "Cisco hash-sigs built for LMS verification only (lm_validate_signature) with built-in pure C SHA-256 (USE_OPENSSL=0 in sha256.h); library objects compiled with -Wno-sign-compare and linked with -r into build/lms-cortex-m4f.o. Same RFC 8554 vector from tools/lms_vectors.py with bit 0 of byte 8 (in LM-OTS randomizer C) flipped; passes parameter checks and runs full OTS and Merkle verification before rejecting at the final root comparison (returns false). code_bytes: .text only kept from build/lms-cortex-m4f.o after --gc-sections (make lms-size). Also keeps 283 bytes of .rodata, 0 .data, 0 .bss; excludes memcpy, memcmp and memset from newlib-nano. Stack painted over the default 64 KiB window (BENCH_WINDOW) and not saturated. Under QEMU 6.2.0, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify",
+    "stack_bytes": 1160,
+    "cycles": null,
+    "algorithm": "LMS",
+    "parameters": "LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W4",
+    "build": "default",
+    "implementation": {
+      "source": "https://github.com/cisco/hash-sigs",
+      "revision": "commit 77688282cbfc0070f5355efeae8d2ea2f57b9168"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 10.3.1 (Ubuntu 15:10.3-2021.07-4), binutils 2.38",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/hash-sigs -DLMS_OTS_W=4 -DBENCH_TARGET='\"cortex-m4f-qemu-mps2-an386\"' -DBENCH_FLOOR=end -T targets/cortex-m4f/mps2-an386.ld -nostartfiles --specs=nano.specs --specs=rdimon.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 1934,
+    "notes": "Cisco hash-sigs built for LMS verification only (lm_validate_signature from lm_verify.c, lm_common.c, lm_ots_verify.c, lm_ots_common.c, hash.c, sha256.c, endian.c, hss_zeroize.c) with built-in pure C SHA-256 (USE_OPENSSL=0 in sha256.h); library objects compiled with -Wno-sign-compare and linked with -r into build/lms-cortex-m4f.o. Deterministic RFC 8554 vector from tools/lms_vectors.py; signature must verify (lm_validate_signature returns true). W4 trades a larger signature (2,508 B vs 1,452 B) for fewer Winternitz chain hashes; stack and code_bytes match W8 because hash-sigs dispatches parameter sets at runtime with fixed-size stack buffers. code_bytes: .text only kept from build/lms-cortex-m4f.o after --gc-sections (make lms-size). Also keeps 283 bytes of .rodata, 0 .data, 0 .bss; excludes memcpy, memcmp and memset from newlib-nano. Stack painted over the default 64 KiB window (BENCH_WINDOW) and not saturated. Under QEMU 6.2.0, so cycles are null."
+  },
+  {
+    "target": "cortex-m4f-qemu-mps2-an386",
+    "case": "verify-tampered",
+    "stack_bytes": 1160,
+    "cycles": null,
+    "algorithm": "LMS",
+    "parameters": "LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W4",
+    "build": "default",
+    "implementation": {
+      "source": "https://github.com/cisco/hash-sigs",
+      "revision": "commit 77688282cbfc0070f5355efeae8d2ea2f57b9168"
+    },
+    "toolchain": {
+      "compiler": "arm-none-eabi-gcc 10.3.1 (Ubuntu 15:10.3-2021.07-4), binutils 2.38",
+      "flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/hash-sigs -DLMS_OTS_W=4 -DBENCH_TARGET='\"cortex-m4f-qemu-mps2-an386\"' -DBENCH_FLOOR=end -T targets/cortex-m4f/mps2-an386.ld -nostartfiles --specs=nano.specs --specs=rdimon.specs -Wl,--gc-sections"
+    },
+    "code_bytes": 1934,
+    "notes": "Cisco hash-sigs built for LMS verification only (lm_validate_signature) with built-in pure C SHA-256 (USE_OPENSSL=0 in sha256.h); library objects compiled with -Wno-sign-compare and linked with -r into build/lms-cortex-m4f.o. Same RFC 8554 vector from tools/lms_vectors.py with bit 0 of byte 8 (in LM-OTS randomizer C) flipped; passes parameter checks and runs full OTS and Merkle verification before rejecting at the final root comparison (returns false). code_bytes: .text only kept from build/lms-cortex-m4f.o after --gc-sections (make lms-size). Also keeps 283 bytes of .rodata, 0 .data, 0 .bss; excludes memcpy, memcmp and memset from newlib-nano. Stack painted over the default 64 KiB window (BENCH_WINDOW) and not saturated. Under QEMU 6.2.0, so cycles are null."
+  }
+]
