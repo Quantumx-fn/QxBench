@@ -14,7 +14,7 @@ make test
 
 This builds the harness self test for an Arm Cortex-M4F (QEMU `mps2-an386`) and a 32 bit RISC-V (QEMU `virt`) and runs both. Each prints one JSON line per measurement and ends with `selftest passed`.
 
-It also builds and runs ML-DSA verification on the Cortex-M4F with [mldsa-native](https://github.com/pq-code-package/mldsa-native), once per parameter set, each ending with `mldsa_verify passed`. The first build fetches mldsa-native at a pinned commit into `build/`, so it needs `git` and network access.
+It also builds and runs ML-DSA verification on the Cortex-M4F with [mldsa-native](https://github.com/pq-code-package/mldsa-native), once per parameter set, each ending with `mldsa_verify passed`, and LMS verification on the Cortex-M4F with [hash-sigs](https://github.com/cisco/hash-sigs), once per parameter set, each ending with `lms_verify passed`. The first build fetches both upstream implementations at pinned commits into `build/`, so it needs `git` and network access.
 
 You need `arm-none-eabi-gcc` with newlib, `riscv64-unknown-elf-gcc` with picolibc, `qemu-system-arm` and `qemu-system-riscv32`. The Makefile lists the Ubuntu packages.
 
@@ -48,6 +48,7 @@ Measured by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https:
 * `targets/` has the startup code and memory maps for each board.
 * `examples/selftest.c` checks the harness on a new target before any other number from it is trusted.
 * `examples/mldsa_verify.c` measures ML-DSA verification of a NIST ACVP vector, and the rejection of the same signature with one bit flipped. `make mldsa-size` prints the flash the verify path takes, using `tools/codesize.py`.
+* `examples/lms_verify.c` measures LMS verification (`LMS_SHA256_M32_H10` with `LMOTS_SHA256_N32_W8` and `W4`) of an RFC 8554 vector, and the rejection of the same signature with one bit flipped. `make lms-size` prints the flash the verify path takes, using `tools/codesize.py`.
 * `results/schema.json` is the format results are submitted in, and `tools/validate.py` checks a file against it.
 * `sim/passbudget.py` shows how much of a ground station pass signatures take, per scheme and link rate.
 
