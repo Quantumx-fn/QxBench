@@ -21,6 +21,7 @@ Python 3.8 or later, standard library only.
 import argparse
 import json
 import sys
+HASH_BYTES = 32
 
 # name: (signature bytes, public key bytes, note)
 SCHEMES = {
@@ -42,6 +43,9 @@ def seconds(nbytes, bps, efficiency):
     `efficiency` is payload after framing, coding and retransmission."""
     return nbytes * 8 / (bps * efficiency)
 
+def format_share(share, width=12):
+    """Format the percentage of a pass used for signature transmission."""
+    return f"{share:>{width}.1%}" if share < 10 else f"{'> 1000%':>{width}}"
 
 def load_cycles(path):
     """Median cycles per algorithm for the verify case of a results file."""
@@ -85,70 +89,60 @@ def main(argv=None):
     if cycles and not a.clock_mhz:
         ap.error("give --clock-mhz with measured cycles")
     pass_s = a.pass_minutes * 60
-    if not a.manifest:
-        print(f"A pass of {a.pass_minutes:g} minutes, {a.commands} signed commands, {a.efficiency:.0%} of the link left for payload.")
-        print("Each cell is the share of the pass spent sending signatures alone.\n")
+    print(f"A pass of {a.pass_minutes:g} minutes, {a.commands} signed commands, {a.efficiency:.0%} of the link left for payload.")
 
-        head = f"{'scheme':<19}{'signature':>10}{'key':>7}" + "".join(f"{f'{r:g} bps':>12}" for r in rates)
-        if cycles:
-            head += f"{'verify':>14}"
-        print(head)
-        print("-" * len(head))
-        for name, (sig, pk, _) in SCHEMES.items():
-            row = f"{name:<19}{sig:>10,}{pk:>7,}"
-            for r in rates:
-                share = seconds(sig * a.commands, r, a.efficiency) / pass_s
-                row += f"{share:>12.1%}" if share < 10 else f"{'> 1000%':>12}"
-            if cycles:
-                c = cycles.get(name)
-                row += f"{c / (a.clock_mhz * 1000):>12.2f}ms" if c else f"{'not measured':>14}"
-            print(row)
-
-        print("\nWhat to notice")
-        print("* Above 100% the signatures alone do not fit in the pass at that rate.")
-        print("* One signature over a manifest of hashes, instead of one per command, divides the cost by the number of commands.")
-        print("* Stateful schemes (LMS, HSS, XMSS) are small, but the signer must never reuse a one time key.")
-        print("* The public key is usually stored on board once, so its size costs memory, not link time.")
-        if not cycles:
-            print("* Add measured cycles (--results or --cycles with --clock-mhz) to see verification time.")
-    else:
-        print(f"A pass of {a.pass_minutes:g} minutes, {a.commands} signed commands, {a.efficiency:.0%} of the link left for payload.")
-        print("Comparison: one signature per command vs one signed manifest.\n")
-
+    if a.manifest:
+        print("Comparison: C = per-command, M = manifest.\n")
         head = f"{'scheme':<19}{'signature':>10}"
         for r in rates:
-            head += f"{f'{r:g} per-cmd':>15}{f'{r:g} manifest':>15}"
-        if cycles:
-            head += f"{'verify':>14}"
-        print(head)
-        print("-" * len(head))
+            head += f"{f'{r:g} C bps':>12}{f'{r:g} M bps':>12}"
+    else:
+        print("Each cell is the share of the pass spent sending signatures alone.\n")
+        head = f"{'scheme':<19}{'signature':>10}{'key':>7}" + "".join(f"{f'{r:g} bps':>12}" for r in rates)
 
-        for name, (sig, pk, _) in SCHEMES.items():
-            row = f"{name:<19}{sig:>10,}"
+    if cycles:
+        head += f"{'verify':>14}"
+
+    print(head)
+    print("-" * len(head))
+
+    for name, (sig, pk, _) in SCHEMES.items():
+        row = f"{name:<19}{sig:>10,}"
+
+        if a.manifest:
             per_command_bytes = sig * a.commands
-            manifest_bytes = sig + (32 * a.commands)
+            manifest_bytes = sig + (HASH_BYTES * a.commands)
 
             for r in rates:
                 per_share = seconds(per_command_bytes, r, a.efficiency) / pass_s
                 manifest_share = seconds(manifest_bytes, r, a.efficiency) / pass_s
+                row += format_share(per_share, 12)
+                row += format_share(manifest_share, 12)
+        else:
+            row += f"{pk:>7,}"
+            for r in rates:
+                share = seconds(sig * a.commands, r, a.efficiency) / pass_s
+                row += format_share(share)
 
-                per_text = f"{per_share:.1%}" if per_share < 10 else "> 1000%"
-                manifest_text = f"{manifest_share:.1%}" if manifest_share < 10 else "> 1000%"
+        if cycles:
+            c = cycles.get(name)
+            row += f"{c / (a.clock_mhz * 1000):>12.2f}ms" if c else f"{'not measured':>14}"
 
-                row += f"{per_text:>15}{manifest_text:>15}"
+        print(row)
 
-            if cycles:
-                c = cycles.get(name)
-                row += f"{c / (a.clock_mhz * 1000):>12.2f}ms" if c else f"{'not measured':>14}"
-
-            print(row)
-
-        print("\nWhat to notice")
+    print("\nWhat to notice")
+    if a.manifest:
         print("* Per-command mode sends one signature for every command.")
         print("* Manifest mode sends one signature plus one 32-byte hash per command.")
-        print("* Manifest mode reduces signature transmission overhead, especially for larger command counts.")
+        print("* Manifest mode reduces signature overhead, but still transmits a hash for each command.")
+    else:
+        print("* Above 100% the signatures alone do not fit in the pass at that rate.")
+        print("* Manifest mode reduces signature overhead, but still transmits a hash for each command.")
+    print("* Stateful schemes (LMS, HSS, XMSS) are small, but the signer must never reuse a one time key.")
+    print("* The public key is usually stored on board once, so its size costs memory, not link time.")
+    if not cycles:
+        print("* Add measured cycles (--results or --cycles with --clock-mhz) to see verification time.")
 
-    return 0
 
 
 if __name__ == "__main__":
