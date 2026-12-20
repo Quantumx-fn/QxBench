@@ -21,6 +21,7 @@ Python 3.8 or later, standard library only.
 import argparse
 import json
 import sys
+
 HASH_BYTES = 32
 
 # name: (signature bytes, public key bytes, note)
@@ -43,9 +44,11 @@ def seconds(nbytes, bps, efficiency):
     `efficiency` is payload after framing, coding and retransmission."""
     return nbytes * 8 / (bps * efficiency)
 
+
 def format_share(share, width=12):
     """Format the percentage of a pass used for signature transmission."""
     return f"{share:>{width}.1%}" if share < 10 else f"{'> 1000%':>{width}}"
+
 
 def load_cycles(path):
     """Median cycles per algorithm for the verify case of a results file."""
@@ -131,18 +134,21 @@ def main(argv=None):
         print(row)
 
     print("\nWhat to notice")
+    print("* Above 100% the signatures alone do not fit in the pass at that rate.")
+
     if a.manifest:
         print("* Per-command mode sends one signature for every command.")
         print("* Manifest mode sends one signature plus one 32-byte hash per command.")
         print("* Manifest mode reduces signature overhead, but still transmits a hash for each command.")
     else:
-        print("* Above 100% the signatures alone do not fit in the pass at that rate.")
-        print("* Manifest mode reduces signature overhead, but still transmits a hash for each command.")
+        print("* One signature over a manifest of hashes, instead of one per command, divides the cost by the number of commands.")
+
     print("* Stateful schemes (LMS, HSS, XMSS) are small, but the signer must never reuse a one time key.")
     print("* The public key is usually stored on board once, so its size costs memory, not link time.")
     if not cycles:
         print("* Add measured cycles (--results or --cycles with --clock-mhz) to see verification time.")
 
+    return 0
 
 
 if __name__ == "__main__":
