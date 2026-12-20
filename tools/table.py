@@ -3,11 +3,35 @@
 
 import json
 import pathlib
+import sys
+from urllib.parse import quote, urlsplit
 
 from validate import problems
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
+
+
+def clean(value):
+    """Keep values safe inside Markdown table cells."""
+    return str(value).replace("|", r"\|").replace("\r", " ").replace("\n", " ").strip()
+
+
+def source_link(source):
+    """Link only HTTPS sources."""
+    source = str(source)
+    parsed = urlsplit(source)
+
+    if parsed.scheme != "https" or not parsed.netloc:
+        return clean(source)
+
+    label = parsed.path.strip("/")
+    if label.endswith(".git"):
+        label = label[:-4]
+    label = clean(label or parsed.netloc)
+
+    url = quote(source, safe=":/?#[]@!$&'*+,;=%")
+    return f"[{label}]({url})"
 
 
 def main():
@@ -19,8 +43,8 @@ def main():
 
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as e:
-            print(f"Warning: {path.name}: {e}")
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+            print(f"Warning: {path.name}: {e}", file=sys.stderr)
             continue
 
         items = data if isinstance(data, list) else [data]
@@ -30,7 +54,10 @@ def main():
 
             if errors:
                 for error in errors:
-                    print(f"Warning: {path.name} record {i}: {error}")
+                    print(
+                        f"Warning: {path.name} record {i}: {error}",
+                        file=sys.stderr,
+                    )
                 continue
 
             records.append(record)
@@ -51,17 +78,18 @@ def main():
         impl = r["implementation"]
         cycles = r["cycles"]
         clock = r.get("clock_hz")
+        revision = str(impl["revision"]).replace("`", "")
 
         print(
-            f"| {r['algorithm']} "
-            f"| {r['target']} "
-            f"| {r['case']} "
-            f"| {r.get('build', '')} "
-            f"| {r['stack_bytes']} "
-            f"| {'' if cycles is None else cycles} "
-            f"| {'' if clock is None else clock} "
-            f"| [{impl['source']}]({impl['source']}) "
-            f"| `{impl['revision']}` |"
+            f"| {clean(r['algorithm'])} "
+            f"| {clean(r['target'])} "
+            f"| {clean(r['case'])} "
+            f"| {clean(r.get('build', ''))} "
+            f"| {clean(r['stack_bytes'])} "
+            f"| {'' if cycles is None else clean(cycles)} "
+            f"| {'' if clock is None else clean(clock)} "
+            f"| {source_link(impl['source'])} "
+            f"| `{clean(revision)}` |"
         )
 
 
