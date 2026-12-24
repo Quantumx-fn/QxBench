@@ -30,6 +30,8 @@ New to the field? Start with the simulator. It needs only Python 3 and shows wha
 python3 sim/passbudget.py
 ```
 
+Add `--manifest` to compare signing every command with signing one manifest of their hashes.
+
 ## First results
 
 ML-DSA verification with [mldsa-native](https://github.com/pq-code-package/mldsa-native) v2.1.0 on the Cortex-M4F (QEMU `mps2-an386`, GCC `-Os`), built for verification only. Stack is the peak during one verification, and code is the `.text` the verify path keeps.
@@ -49,6 +51,7 @@ Measured by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https:
 * `examples/selftest.c` checks the harness on a new target before any other number from it is trusted.
 * `examples/mldsa_verify.c` measures ML-DSA verification of a NIST ACVP vector, and the rejection of the same signature with one bit flipped. `make mldsa-size` prints the flash the verify path takes, using `tools/codesize.py`.
 * `results/schema.json` is the format results are submitted in, and `tools/validate.py` checks a file against it.
+* `tools/table.py` prints every record in `results/` as one Markdown table.
 * `sim/passbudget.py` shows how much of a ground station pass signatures take, per scheme and link rate.
 
 ## Contributing
@@ -58,13 +61,11 @@ The open problems are in the [Issues tab](https://github.com/Quantumx-fn/QxBench
 | # | Problem | Label |
 |---|---|---|
 | [2](https://github.com/Quantumx-fn/QxBench/issues/2) | LMS verification, stack and code size on the Cortex-M4F | good first issue |
-| [3](https://github.com/Quantumx-fn/QxBench/issues/3) | A results table from results/*.json | good first issue |
 | [4](https://github.com/Quantumx-fn/QxBench/issues/4) | New target, SPARC LEON3 under QEMU | help wanted |
 | [5](https://github.com/Quantumx-fn/QxBench/issues/5) | First cycle counts on a real Cortex-M4F or M7 board | help wanted |
 | [6](https://github.com/Quantumx-fn/QxBench/issues/6) | SLH-DSA verification stack on a small core | help wanted |
-| [7](https://github.com/Quantumx-fn/QxBench/issues/7) | Simulator, one signed manifest versus one signature per command | good first issue |
 
-The first one, ML-DSA verification on the Cortex-M4F, was solved by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https://github.com/Quantumx-fn/QxBench/pull/8). Its numbers are under First results.
+The first one, ML-DSA verification on the Cortex-M4F, was solved by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https://github.com/Quantumx-fn/QxBench/pull/8). Its numbers are under First results. The results table came from [gbalaji1244-beep](https://github.com/gbalaji1244-beep) in [#11](https://github.com/Quantumx-fn/QxBench/pull/11), and the manifest mode from [sankariganesh](https://github.com/sankariganesh) in [#9](https://github.com/Quantumx-fn/QxBench/pull/9).
 
 Comment on one to take it, or open an issue for a new target or implementation. Every result needs the implementation's repository and commit, the compiler and flags, and for cycles the board, clock and cache state.
 
