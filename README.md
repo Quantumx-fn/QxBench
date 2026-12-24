@@ -64,6 +64,19 @@ The open problems are in the [Issues tab](https://github.com/Quantumx-fn/QxBench
 | [4](https://github.com/Quantumx-fn/QxBench/issues/4) | New target, SPARC LEON3 under QEMU | help wanted |
 | [5](https://github.com/Quantumx-fn/QxBench/issues/5) | First cycle counts on a real Cortex-M4F or M7 board | help wanted |
 | [6](https://github.com/Quantumx-fn/QxBench/issues/6) | SLH-DSA verification stack on a small core | help wanted |
+| [12](https://github.com/Quantumx-fn/QxBench/issues/12) | Ed25519 verification as the classical baseline | good first issue |
+| [13](https://github.com/Quantumx-fn/QxBench/issues/13) | ML-DSA verification on RISC-V | good first issue |
+| [14](https://github.com/Quantumx-fn/QxBench/issues/14) | New target, Cortex-M7 under QEMU | good first issue |
+| [15](https://github.com/Quantumx-fn/QxBench/issues/15) | Unit tests for the Python tools | good first issue |
+| [16](https://github.com/Quantumx-fn/QxBench/issues/16) | validate.py accepts records the schema rejects | good first issue |
+| [17](https://github.com/Quantumx-fn/QxBench/issues/17) | Script that builds a results file from a run | good first issue |
+| [18](https://github.com/Quantumx-fn/QxBench/issues/18) | Record read only data and static RAM | good first issue |
+| [19](https://github.com/Quantumx-fn/QxBench/issues/19) | Add FN-DSA and the shorter LMS sets to the simulator | good first issue |
+| [20](https://github.com/Quantumx-fn/QxBench/issues/20) | XMSS verification on the Cortex-M4F | help wanted |
+| [21](https://github.com/Quantumx-fn/QxBench/issues/21) | ML-DSA with pqm4's Cortex-M4 code | help wanted |
+| [22](https://github.com/Quantumx-fn/QxBench/issues/22) | Verify an image too large for RAM | help wanted |
+| [23](https://github.com/Quantumx-fn/QxBench/issues/23) | First cycle counts on a real RISC-V board | help wanted |
+| [24](https://github.com/Quantumx-fn/QxBench/issues/24) | New target, PowerPC 750 | help wanted |
 
 The first one, ML-DSA verification on the Cortex-M4F, was solved by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https://github.com/Quantumx-fn/QxBench/pull/8). Its numbers are under First results. The results table came from [gbalaji1244-beep](https://github.com/gbalaji1244-beep) in [#11](https://github.com/Quantumx-fn/QxBench/pull/11), and the manifest mode from [sankariganesh](https://github.com/sankariganesh) in [#9](https://github.com/Quantumx-fn/QxBench/pull/9).
 
