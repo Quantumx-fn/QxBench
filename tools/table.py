@@ -19,8 +19,10 @@ def clean(value):
 
 def source_link(source):
     """Link only HTTPS sources."""
-    source = str(source)
-    parsed = urlsplit(source)
+    try:
+        parsed = urlsplit(source)
+    except ValueError:
+        return clean(source)
 
     if parsed.scheme != "https" or not parsed.netloc:
         return clean(source)
@@ -43,7 +45,7 @@ def main():
 
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+        except (OSError, ValueError, RecursionError) as e:
             print(f"Warning: {path.name}: {e}", file=sys.stderr)
             continue
 
@@ -65,14 +67,15 @@ def main():
     records.sort(
         key=lambda r: (
             r["algorithm"],
+            r.get("parameters", ""),
             r["target"],
             r["case"],
             r.get("build", ""),
         )
     )
 
-    print("| Algorithm | Target | Case | Build | Stack (bytes) | Cycles | Clock (Hz) | Implementation | Commit |")
-    print("|---|---|---|---|---:|---:|---:|---|---|")
+    print("| Algorithm | Parameters | Target | Case | Build | Stack (bytes) | Cycles | Clock (Hz) | Implementation | Commit |")
+    print("|---|---|---|---|---|---:|---:|---:|---|---|")
 
     for r in records:
         impl = r["implementation"]
@@ -82,6 +85,7 @@ def main():
 
         print(
             f"| {clean(r['algorithm'])} "
+            f"| {clean(r.get('parameters', ''))} "
             f"| {clean(r['target'])} "
             f"| {clean(r['case'])} "
             f"| {clean(r.get('build', ''))} "
