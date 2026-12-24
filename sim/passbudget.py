@@ -95,10 +95,10 @@ def main(argv=None):
     print(f"A pass of {a.pass_minutes:g} minutes, {a.commands} signed commands, {a.efficiency:.0%} of the link left for payload.")
 
     if a.manifest:
-        print("Comparison: C = per-command, M = manifest.\n")
+        print("Each cell is the share of the pass spent. C signs every command, M signs one manifest.\n")
         head = f"{'scheme':<19}{'signature':>10}"
         for r in rates:
-            head += f"{f'{r:g} C bps':>12}{f'{r:g} M bps':>12}"
+            head += f"{f'{r:g} bps C':>12}{f'{r:g} bps M':>12}"
     else:
         print("Each cell is the share of the pass spent sending signatures alone.\n")
         head = f"{'scheme':<19}{'signature':>10}{'key':>7}" + "".join(f"{f'{r:g} bps':>12}" for r in rates)
@@ -138,7 +138,7 @@ def main(argv=None):
 
     if a.manifest:
         print("* Per-command mode sends one signature for every command.")
-        print("* Manifest mode sends one signature plus one 32-byte hash per command.")
+        print(f"* Manifest mode sends one signature plus one {HASH_BYTES} byte hash per command.")
         print("* Manifest mode reduces signature overhead, but still transmits a hash for each command.")
     else:
         print("* One signature over a manifest of hashes, instead of one per command, divides the cost by the number of commands.")
