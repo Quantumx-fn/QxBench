@@ -42,7 +42,16 @@ ML-DSA verification with [mldsa-native](https://github.com/pq-code-package/mldsa
 | ML-DSA-65 | 45,388 B | 12,244 B | 7,370 B | 6,644 B |
 | ML-DSA-87 | 74,340 B | 14,564 B | 7,076 B | 6,654 B |
 
-Measured by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https://github.com/Quantumx-fn/QxBench/pull/8). The full records, with every flag, are in `results/`. Cycle counts need a real board, which is [issue 5](https://github.com/Quantumx-fn/QxBench/issues/5).
+Measured by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https://github.com/Quantumx-fn/QxBench/pull/8) with GCC 16.2.
+
+LMS verification with Cisco's [hash-sigs](https://github.com/cisco/hash-sigs) on the same target, also `-Os` and built for verification only:
+
+| Parameter set | Signature | Stack | Code |
+|---|---|---|---|
+| `LMS_SHA256_M32_H10`, `LMOTS_SHA256_N32_W8` | 1,452 B | 1,168 B | 1,894 B |
+| `LMS_SHA256_M32_H10`, `LMOTS_SHA256_N32_W4` | 2,508 B | 1,168 B | 1,894 B |
+
+Measured by [sakcham-goyal](https://github.com/sakcham-goyal) in [#10](https://github.com/Quantumx-fn/QxBench/pull/10) with GCC 13.2.1. The full records, with every flag, are in `results/`. Cycle counts need a real board, which is [issue 5](https://github.com/Quantumx-fn/QxBench/issues/5).
 
 ## What is here
 
@@ -61,7 +70,6 @@ The open problems are in the [Issues tab](https://github.com/Quantumx-fn/QxBench
 
 | # | Problem | Label |
 |---|---|---|
-| [2](https://github.com/Quantumx-fn/QxBench/issues/2) | LMS verification, stack and code size on the Cortex-M4F | good first issue |
 | [4](https://github.com/Quantumx-fn/QxBench/issues/4) | New target, SPARC LEON3 under QEMU | help wanted |
 | [5](https://github.com/Quantumx-fn/QxBench/issues/5) | First cycle counts on a real Cortex-M4F or M7 board | help wanted |
 | [6](https://github.com/Quantumx-fn/QxBench/issues/6) | SLH-DSA verification stack on a small core | help wanted |
@@ -79,7 +87,7 @@ The open problems are in the [Issues tab](https://github.com/Quantumx-fn/QxBench
 | [23](https://github.com/Quantumx-fn/QxBench/issues/23) | First cycle counts on a real RISC-V board | help wanted |
 | [24](https://github.com/Quantumx-fn/QxBench/issues/24) | New target, PowerPC 750 | help wanted |
 
-The first one, ML-DSA verification on the Cortex-M4F, was solved by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https://github.com/Quantumx-fn/QxBench/pull/8). Its numbers are under First results. The results table came from [gbalaji1244-beep](https://github.com/gbalaji1244-beep) in [#11](https://github.com/Quantumx-fn/QxBench/pull/11), and the manifest mode from [sankariganesh](https://github.com/sankariganesh) in [#9](https://github.com/Quantumx-fn/QxBench/pull/9).
+The first one, ML-DSA verification on the Cortex-M4F, was solved by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https://github.com/Quantumx-fn/QxBench/pull/8). LMS on the same core came from [sakcham-goyal](https://github.com/sakcham-goyal) in [#10](https://github.com/Quantumx-fn/QxBench/pull/10). Both sets of numbers are under First results. The results table came from [gbalaji1244-beep](https://github.com/gbalaji1244-beep) in [#11](https://github.com/Quantumx-fn/QxBench/pull/11), and the manifest mode from [sankariganesh](https://github.com/sankariganesh) in [#9](https://github.com/Quantumx-fn/QxBench/pull/9).
 
 Comment on one to take it, or open an issue for a new target or implementation. Every result needs the implementation's repository and commit, the compiler and flags, and for cycles the board, clock and cache state.
 
