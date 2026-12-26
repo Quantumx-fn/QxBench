@@ -1,10 +1,13 @@
 # QxBench: post quantum signature verification on spacecraft processors.
 #
 #   make test        build the harness self test for every target and the
-#                    ML-DSA verify example for the Cortex-M4F, and run them in QEMU
+#                    ML-DSA and LMS verify examples for the Cortex-M4F, and run
+#                    them in QEMU
 #   make all         build only
 #   make mldsa-size  print the flags and the code size of the ML-DSA verify
 #                    path, per build
+#   make lms-size    print the flags and the code size of the LMS verify path,
+#                    per build
 #   make clean
 #
 # Needs arm-none-eabi-gcc with newlib, riscv64-unknown-elf-gcc with picolibc,
@@ -12,8 +15,8 @@
 # packages gcc-arm-none-eabi, libnewlib-arm-none-eabi, gcc-riscv64-unknown-elf,
 # picolibc-riscv64-unknown-elf, qemu-system-arm and qemu-system-misc.
 # Add BENCH_CYCLES=1 when building for a real board to read the cycle counter.
-# The ML-DSA example also needs git and, on the first build, network access:
-# it fetches mldsa-native at a pinned commit into $(OUT).
+# The ML-DSA and LMS examples also need git and, on the first build, network
+# access: they fetch upstream implementations at pinned commits into $(OUT).
 
 OUT    := build
 CFLAGS := -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness
@@ -61,9 +64,29 @@ mldsa_flags = -Iexamples -I$(MLDSA_DIR)/mldsa -DMLD_CONFIG_FILE='"mldsa_config.h
 mldsa_cflags   = $(CM4_ARCH) $(CFLAGS) $(call mldsa_flags,$1)
 mldsa_elf_flags = $(strip $(call mldsa_cflags,$1) $(MLDSA_BENCH) $(CM4_LD))
 
-.PHONY: all test clean mldsa-size
-.SECONDARY: $(MLDSA_OBJS)
-all: $(OUT)/selftest-cortex-m4f.elf $(OUT)/selftest-rv32.elf $(MLDSA_ELFS)
+# LMS verification with Cisco hash-sigs (RFC 8554), built for verification
+# only with its built-in pure C SHA-256 (USE_OPENSSL=0 in sha256.h).
+# LMS_URL can name a local clone by absolute path for offline builds; the
+# commit is still checked.
+LMS_COMMIT   := 77688282cbfc0070f5355efeae8d2ea2f57b9168
+LMS_URL      := https://github.com/cisco/hash-sigs.git
+LMS_DIR      := $(OUT)/hash-sigs
+LMS_STAMP    := $(LMS_DIR)/.fetched-$(LMS_COMMIT)
+LMS_SRCS     := lm_verify.c lm_common.c lm_ots_verify.c lm_ots_common.c \
+                hash.c sha256.c endian.c hss_zeroize.c
+LMS_OBJS     := $(LMS_SRCS:%.c=$(OUT)/lms-%.o)
+LMS_LIB      := $(OUT)/lms-cortex-m4f.o
+LMS_VARIANTS := h10-w8 h10-w4
+LMS_ELFS     := $(LMS_VARIANTS:%=$(OUT)/lms_verify-%-cortex-m4f.elf)
+LMS_BENCH    := -DBENCH_TARGET='"cortex-m4f-qemu-mps2-an386"' -DBENCH_FLOOR=end
+lms_w         = $(patsubst h10-w%,%,$1)
+lms_lib_cflags = $(CM4_ARCH) $(CFLAGS) -Wno-sign-compare -I$(LMS_DIR)
+lms_cflags    = $(CM4_ARCH) $(CFLAGS) -Iexamples -I$(LMS_DIR) -DLMS_OTS_W=$(call lms_w,$1)
+lms_elf_flags = $(strip $(call lms_cflags,$1) $(LMS_BENCH) $(CM4_LD))
+
+.PHONY: all test clean mldsa-size lms-size
+.SECONDARY: $(MLDSA_OBJS) $(LMS_OBJS) $(LMS_LIB)
+all: $(OUT)/selftest-cortex-m4f.elf $(OUT)/selftest-rv32.elf $(MLDSA_ELFS) $(LMS_ELFS)
 
 $(OUT)/selftest-cortex-m4f.elf: examples/selftest.c $(HARNESS) targets/cortex-m4f/startup.c
 	@mkdir -p $(OUT)
@@ -93,9 +116,36 @@ $(OUT)/mldsa_verify-%-cortex-m4f.elf: examples/mldsa_verify.c examples/mldsa_vec
 	$(CM4_CC) $(call mldsa_elf_flags,$*) -Wl,-Map=$(@:.elf=.map) \
 		examples/mldsa_verify.c $(OUT)/mldsa-$*-cortex-m4f.o $(HARNESS) targets/cortex-m4f/startup.c -o $@
 
+$(LMS_STAMP):
+	rm -rf $(LMS_DIR)
+	git init -q $(LMS_DIR)
+	git -C $(LMS_DIR) fetch -q --depth 1 $(LMS_URL) $(LMS_COMMIT)
+	git -C $(LMS_DIR) -c advice.detachedHead=false checkout -q FETCH_HEAD
+	test "$$(git -C $(LMS_DIR) rev-parse HEAD)" = "$(LMS_COMMIT)"
+	python3 -c "import pathlib; p = pathlib.Path('$(LMS_DIR)/sha256.h'); s = p.read_text(); assert '#define USE_OPENSSL 1' in s; p.write_text(s.replace('#define USE_OPENSSL 1', '#define USE_OPENSSL 0', 1))"
+	touch $@
+
+$(OUT)/lms-%.o: $(LMS_STAMP)
+	$(CM4_CC) $(lms_lib_cflags) -c $(LMS_DIR)/$*.c -o $@
+
+# Relocatable link into one object so tools/codesize.py sees the kept
+# verification sections of hash-sigs as a single owner after --gc-sections.
+$(LMS_LIB): $(LMS_OBJS)
+	$(CM4_CC) -nostdlib -r $(LMS_OBJS) -o $@
+
+$(OUT)/lms_verify-%-cortex-m4f.elf: examples/lms_verify.c examples/lms_vectors.h $(LMS_LIB) $(HARNESS) targets/cortex-m4f/startup.c
+	$(CM4_CC) $(call lms_elf_flags,$*) -Wl,-Map=$(@:.elf=.map) \
+		examples/lms_verify.c $(LMS_LIB) $(HARNESS) targets/cortex-m4f/startup.c -o $@
+
 define mldsa_run
 	$(CM4_RUN) $(OUT)/mldsa_verify-$1-cortex-m4f.elf 2>&1 | tee $(OUT)/mldsa_verify-$1-cortex-m4f.log
 	grep -q "mldsa_verify passed" $(OUT)/mldsa_verify-$1-cortex-m4f.log
+
+endef
+
+define lms_run
+	$(CM4_RUN) $(OUT)/lms_verify-$1-cortex-m4f.elf 2>&1 | tee $(OUT)/lms_verify-$1-cortex-m4f.log
+	grep -q "lms_verify passed" $(OUT)/lms_verify-$1-cortex-m4f.log
 
 endef
 
@@ -105,11 +155,17 @@ test: all
 	$(RV_RUN) $(OUT)/selftest-rv32.elf 2>&1 | tee $(OUT)/selftest-rv32.log
 	grep -q "selftest passed" $(OUT)/selftest-rv32.log
 	$(foreach v,$(MLDSA_VARIANTS),$(call mldsa_run,$v))
+	$(foreach v,$(LMS_VARIANTS),$(call lms_run,$v))
 
 mldsa-size: $(MLDSA_ELFS)
 	@$(foreach v,$(MLDSA_VARIANTS),echo "mldsa_verify-$v-cortex-m4f"; \
 		printf 'flags %s\n' '$(subst ','\'',$(call mldsa_elf_flags,$v))'; \
 		python3 tools/codesize.py $(OUT)/mldsa_verify-$v-cortex-m4f.map $(OUT)/mldsa-$v-cortex-m4f.o;)
+
+lms-size: $(LMS_ELFS)
+	@$(foreach v,$(LMS_VARIANTS),echo "lms_verify-$v-cortex-m4f"; \
+		printf 'flags %s\n' '$(subst ','\'',$(call lms_elf_flags,$v))'; \
+		python3 tools/codesize.py $(OUT)/lms_verify-$v-cortex-m4f.map $(LMS_LIB);)
 
 clean:
 	rm -rf $(OUT)
