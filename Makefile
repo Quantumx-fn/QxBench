@@ -8,6 +8,7 @@
 #                    path, per build
 #   make lms-size    print the flags and the code size of the LMS verify path,
 #                    per build
+#   make check       run Python tool unit tests; no cross compiler or QEMU
 #   make clean
 #
 # Needs arm-none-eabi-gcc with newlib, riscv64-unknown-elf-gcc with picolibc,
@@ -84,7 +85,7 @@ lms_lib_cflags = $(CM4_ARCH) $(CFLAGS) -Wno-sign-compare -I$(LMS_DIR)
 lms_cflags    = $(CM4_ARCH) $(CFLAGS) -Iexamples -I$(LMS_DIR) -DLMS_OTS_W=$(call lms_w,$1)
 lms_elf_flags = $(strip $(call lms_cflags,$1) $(LMS_BENCH) $(CM4_LD))
 
-.PHONY: all test clean mldsa-size lms-size
+.PHONY: all test check clean mldsa-size lms-size
 .SECONDARY: $(MLDSA_OBJS) $(LMS_OBJS) $(LMS_LIB)
 all: $(OUT)/selftest-cortex-m4f.elf $(OUT)/selftest-rv32.elf $(MLDSA_ELFS) $(LMS_ELFS)
 
@@ -166,6 +167,9 @@ lms-size: $(LMS_ELFS)
 	@$(foreach v,$(LMS_VARIANTS),echo "lms_verify-$v-cortex-m4f"; \
 		printf 'flags %s\n' '$(subst ','\'',$(call lms_elf_flags,$v))'; \
 		python3 tools/codesize.py $(OUT)/lms_verify-$v-cortex-m4f.map $(LMS_LIB);)
+
+check:
+	python3 -B -m unittest discover -s tests/python_tools -v
 
 clean:
 	rm -rf $(OUT)
