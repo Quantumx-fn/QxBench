@@ -1,0 +1,218 @@
+[
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify",
+    "stack_bytes": 29992,
+    "cycles": null,
+    "algorithm": "ML-DSA-44",
+    "build": "default",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=44 -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 8694,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  },
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify-tampered",
+    "stack_bytes": 29992,
+    "cycles": null,
+    "algorithm": "ML-DSA-44",
+    "build": "default",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=44 -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 8694,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  },
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify",
+    "stack_bytes": 11192,
+    "cycles": null,
+    "algorithm": "ML-DSA-44",
+    "build": "reduce-ram",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=44 -DMLD_CONFIG_REDUCE_RAM -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 8152,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  },
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify-tampered",
+    "stack_bytes": 11192,
+    "cycles": null,
+    "algorithm": "ML-DSA-44",
+    "build": "reduce-ram",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=44 -DMLD_CONFIG_REDUCE_RAM -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 8152,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  },
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify",
+    "stack_bytes": 45416,
+    "cycles": null,
+    "algorithm": "ML-DSA-65",
+    "build": "default",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=65 -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 8958,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  },
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify-tampered",
+    "stack_bytes": 45416,
+    "cycles": null,
+    "algorithm": "ML-DSA-65",
+    "build": "default",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=65 -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 8958,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  },
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify",
+    "stack_bytes": 12264,
+    "cycles": null,
+    "algorithm": "ML-DSA-65",
+    "build": "reduce-ram",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=65 -DMLD_CONFIG_REDUCE_RAM -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 7944,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  },
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify-tampered",
+    "stack_bytes": 12264,
+    "cycles": null,
+    "algorithm": "ML-DSA-65",
+    "build": "reduce-ram",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=65 -DMLD_CONFIG_REDUCE_RAM -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 7944,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  },
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify",
+    "stack_bytes": 74360,
+    "cycles": null,
+    "algorithm": "ML-DSA-87",
+    "build": "default",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=87 -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 8520,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  },
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify-tampered",
+    "stack_bytes": 74360,
+    "cycles": null,
+    "algorithm": "ML-DSA-87",
+    "build": "default",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=87 -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 8520,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  },
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify",
+    "stack_bytes": 14584,
+    "cycles": null,
+    "algorithm": "ML-DSA-87",
+    "build": "reduce-ram",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=87 -DMLD_CONFIG_REDUCE_RAM -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 7976,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  },
+  {
+    "target": "rv32imac-qemu-virt",
+    "case": "verify-tampered",
+    "stack_bytes": 14584,
+    "cycles": null,
+    "algorithm": "ML-DSA-87",
+    "build": "reduce-ram",
+    "implementation": {
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "revision": "v2.1.0, commit c9999d77599a9f0f0281ad745ad59a83f177b22c"
+    },
+    "toolchain": {
+      "compiler": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+      "flags": "--specs=/usr/lib/picolibc/riscv64-unknown-elf/picolibc.specs -march=rv32imac -mabi=ilp32 -mcmodel=medany -Os -g -std=c11 -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Iharness -Iexamples -Ibuild/mldsa-native/mldsa -DMLD_CONFIG_FILE='\"mldsa_config.h\"' -DMLD_CONFIG_PARAMETER_SET=87 -DMLD_CONFIG_REDUCE_RAM -DBENCH_TARGET='\"rv32imac-qemu-virt\"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=131072 --oslib=semihost -Wl,--gc-sections -Wl,--wrap=main -Wl,--defsym=__flash=0x80000000 -Wl,--defsym=__flash_size=0x00400000 -Wl,--defsym=__ram=0x80400000 -Wl,--defsym=__ram_size=0x03c00000 -Wl,--defsym=__stack_size=0x20000"
+    },
+    "code_bytes": 7976,
+    "notes": "Portable C verification using the same NIST ACVP vectors as the Cortex-M4F run. Code size counts the kept .text of the mldsa-native object only. Picolibc Ubuntu package 1.8.10-3. QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4). Cycles are null under QEMU."
+  }
+]
