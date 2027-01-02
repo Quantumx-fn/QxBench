@@ -1,8 +1,8 @@
 # QxBench: post quantum signature verification on spacecraft processors.
 #
 #   make test        build the harness self test for every target and the
-#                    ML-DSA and LMS verify examples for the Cortex-M4F, and run
-#                    them in QEMU
+#                    ML-DSA verify examples for both targets and the LMS
+#                    verify examples for the Cortex-M4F, and run them in QEMU
 #   make all         build only
 #   make mldsa-size  print the flags and the code size of the ML-DSA verify
 #                    path, per build
@@ -53,8 +53,11 @@ MLDSA_STAMP    := $(MLDSA_DIR)/.fetched-$(MLDSA_COMMIT)
 MLDSA_VARIANTS := 44 65 87 44-reduce-ram 65-reduce-ram 87-reduce-ram
 MLDSA_ELFS     := $(MLDSA_VARIANTS:%=$(OUT)/mldsa_verify-%-cortex-m4f.elf)
 MLDSA_OBJS     := $(MLDSA_VARIANTS:%=$(OUT)/mldsa-%-cortex-m4f.o)
+MLDSA_RV_ELFS  := $(MLDSA_VARIANTS:%=$(OUT)/mldsa_verify-%-rv32.elf)
+MLDSA_RV_OBJS  := $(MLDSA_VARIANTS:%=$(OUT)/mldsa-%-rv32.o)
 MLDSA_BENCH_WINDOW := 131072
 MLDSA_BENCH    := -DBENCH_TARGET='"cortex-m4f-qemu-mps2-an386"' -DBENCH_FLOOR=end -DBENCH_WINDOW=$(MLDSA_BENCH_WINDOW)
+MLDSA_RV_BENCH := -DBENCH_TARGET='"rv32imac-qemu-virt"' -DBENCH_FLOOR=__heap_start -DBENCH_WINDOW=$(MLDSA_BENCH_WINDOW)
 mldsa_flags = -Iexamples -I$(MLDSA_DIR)/mldsa -DMLD_CONFIG_FILE='"mldsa_config.h"' \
               -DMLD_CONFIG_PARAMETER_SET=$(firstword $(subst -, ,$1)) \
               $(if $(findstring reduce-ram,$1),-DMLD_CONFIG_REDUCE_RAM)
@@ -63,6 +66,8 @@ mldsa_flags = -Iexamples -I$(MLDSA_DIR)/mldsa -DMLD_CONFIG_FILE='"mldsa_config.h
 # compile flags without $(MLDSA_BENCH), which it does not use.
 mldsa_cflags   = $(CM4_ARCH) $(CFLAGS) $(call mldsa_flags,$1)
 mldsa_elf_flags = $(strip $(call mldsa_cflags,$1) $(MLDSA_BENCH) $(CM4_LD))
+mldsa_rv_cflags   = $(RV_SPECS) $(RV_ARCH) $(CFLAGS) $(call mldsa_flags,$1)
+mldsa_rv_elf_flags = $(strip $(call mldsa_rv_cflags,$1) $(MLDSA_RV_BENCH) $(RV_LD))
 
 # LMS verification with Cisco hash-sigs (RFC 8554), built for verification
 # only with its built-in pure C SHA-256 (USE_OPENSSL=0 in sha256.h).
@@ -85,8 +90,8 @@ lms_cflags    = $(CM4_ARCH) $(CFLAGS) -Iexamples -I$(LMS_DIR) -DLMS_OTS_W=$(call
 lms_elf_flags = $(strip $(call lms_cflags,$1) $(LMS_BENCH) $(CM4_LD))
 
 .PHONY: all test clean mldsa-size lms-size
-.SECONDARY: $(MLDSA_OBJS) $(LMS_OBJS) $(LMS_LIB)
-all: $(OUT)/selftest-cortex-m4f.elf $(OUT)/selftest-rv32.elf $(MLDSA_ELFS) $(LMS_ELFS)
+.SECONDARY: $(MLDSA_OBJS) $(MLDSA_RV_OBJS) $(LMS_OBJS) $(LMS_LIB)
+all: $(OUT)/selftest-cortex-m4f.elf $(OUT)/selftest-rv32.elf $(MLDSA_ELFS) $(MLDSA_RV_ELFS) $(LMS_ELFS)
 
 $(OUT)/selftest-cortex-m4f.elf: examples/selftest.c $(HARNESS) targets/cortex-m4f/startup.c
 	@mkdir -p $(OUT)
@@ -116,6 +121,14 @@ $(OUT)/mldsa_verify-%-cortex-m4f.elf: examples/mldsa_verify.c examples/mldsa_vec
 	$(CM4_CC) $(call mldsa_elf_flags,$*) -Wl,-Map=$(@:.elf=.map) \
 		examples/mldsa_verify.c $(OUT)/mldsa-$*-cortex-m4f.o $(HARNESS) targets/cortex-m4f/startup.c -o $@
 
+$(OUT)/mldsa-%-rv32.o: $(MLDSA_STAMP) examples/mldsa_config.h
+	$(RV_CC) $(call mldsa_rv_cflags,$*) -c $(MLDSA_DIR)/mldsa/mldsa_native.c -o $@
+
+$(OUT)/mldsa_verify-%-rv32.elf: examples/mldsa_verify.c examples/mldsa_vectors.h examples/mldsa_config.h \
+		$(OUT)/mldsa-%-rv32.o $(HARNESS) targets/rv32/finish.c
+	$(RV_CC) $(call mldsa_rv_elf_flags,$*) -Wl,-Map=$(@:.elf=.map) \
+		examples/mldsa_verify.c $(OUT)/mldsa-$*-rv32.o $(HARNESS) targets/rv32/finish.c -o $@
+
 $(LMS_STAMP):
 	rm -rf $(LMS_DIR)
 	git init -q $(LMS_DIR)
@@ -138,8 +151,8 @@ $(OUT)/lms_verify-%-cortex-m4f.elf: examples/lms_verify.c examples/lms_vectors.h
 		examples/lms_verify.c $(LMS_LIB) $(HARNESS) targets/cortex-m4f/startup.c -o $@
 
 define mldsa_run
-	$(CM4_RUN) $(OUT)/mldsa_verify-$1-cortex-m4f.elf 2>&1 | tee $(OUT)/mldsa_verify-$1-cortex-m4f.log
-	grep -q "mldsa_verify passed" $(OUT)/mldsa_verify-$1-cortex-m4f.log
+	$3 $(OUT)/mldsa_verify-$1-$2.elf 2>&1 | tee $(OUT)/mldsa_verify-$1-$2.log
+	grep -q "mldsa_verify passed" $(OUT)/mldsa_verify-$1-$2.log
 
 endef
 
@@ -154,13 +167,18 @@ test: all
 	grep -q "selftest passed" $(OUT)/selftest-cortex-m4f.log
 	$(RV_RUN) $(OUT)/selftest-rv32.elf 2>&1 | tee $(OUT)/selftest-rv32.log
 	grep -q "selftest passed" $(OUT)/selftest-rv32.log
-	$(foreach v,$(MLDSA_VARIANTS),$(call mldsa_run,$v))
+	$(foreach v,$(MLDSA_VARIANTS),$(call mldsa_run,$v,cortex-m4f,$(CM4_RUN)))
+	$(foreach v,$(MLDSA_VARIANTS),$(call mldsa_run,$v,rv32,$(RV_RUN)))
 	$(foreach v,$(LMS_VARIANTS),$(call lms_run,$v))
 
-mldsa-size: $(MLDSA_ELFS)
+mldsa-size: $(MLDSA_ELFS) $(MLDSA_RV_ELFS)
 	@$(foreach v,$(MLDSA_VARIANTS),echo "mldsa_verify-$v-cortex-m4f"; \
 		printf 'flags %s\n' '$(subst ','\'',$(call mldsa_elf_flags,$v))'; \
 		python3 tools/codesize.py $(OUT)/mldsa_verify-$v-cortex-m4f.map $(OUT)/mldsa-$v-cortex-m4f.o;)
+
+	@$(foreach v,$(MLDSA_VARIANTS),echo "mldsa_verify-$v-rv32"; \
+		printf 'flags %s\n' '$(subst ','\'',$(call mldsa_rv_elf_flags,$v))'; \
+		python3 tools/codesize.py $(OUT)/mldsa_verify-$v-rv32.map $(OUT)/mldsa-$v-rv32.o;)
 
 lms-size: $(LMS_ELFS)
 	@$(foreach v,$(LMS_VARIANTS),echo "lms_verify-$v-cortex-m4f"; \
