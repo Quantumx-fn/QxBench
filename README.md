@@ -1,5 +1,7 @@
 # QxBench
 
+[![Social Winter of Code 2027](https://img.shields.io/badge/Social_Winter_of_Code-2027-2563EB)](https://www.swoc.in/projects)
+
 How much does it cost a spacecraft to check a post quantum signature?
 
 QxBench measures signature verification on the processors satellites fly: code size, RAM, peak stack and, on real boards, cycles. It uses public implementations only, and every number comes with the code, compiler and flags that produced it.
@@ -68,27 +70,33 @@ Measured by [sakcham-goyal](https://github.com/sakcham-goyal) in [#10](https://g
 
 The open problems are in the [Issues tab](https://github.com/Quantumx-fn/QxBench/issues):
 
-| # | Problem | Label |
-|---|---|---|
-| [4](https://github.com/Quantumx-fn/QxBench/issues/4) | New target, SPARC LEON3 under QEMU | help wanted |
-| [5](https://github.com/Quantumx-fn/QxBench/issues/5) | First cycle counts on a real Cortex-M4F or M7 board | help wanted |
-| [6](https://github.com/Quantumx-fn/QxBench/issues/6) | SLH-DSA verification stack on a small core | help wanted |
-| [12](https://github.com/Quantumx-fn/QxBench/issues/12) | Ed25519 verification as the classical baseline | good first issue |
-| [13](https://github.com/Quantumx-fn/QxBench/issues/13) | ML-DSA verification on RISC-V | good first issue |
-| [14](https://github.com/Quantumx-fn/QxBench/issues/14) | New target, Cortex-M7 under QEMU | good first issue |
-| [15](https://github.com/Quantumx-fn/QxBench/issues/15) | Unit tests for the Python tools | good first issue |
-| [16](https://github.com/Quantumx-fn/QxBench/issues/16) | validate.py accepts records the schema rejects | good first issue |
-| [17](https://github.com/Quantumx-fn/QxBench/issues/17) | Script that builds a results file from a run | good first issue |
-| [18](https://github.com/Quantumx-fn/QxBench/issues/18) | Record read only data and static RAM | good first issue |
-| [19](https://github.com/Quantumx-fn/QxBench/issues/19) | Add FN-DSA and the shorter LMS sets to the simulator | good first issue |
-| [20](https://github.com/Quantumx-fn/QxBench/issues/20) | XMSS verification on the Cortex-M4F | help wanted |
-| [21](https://github.com/Quantumx-fn/QxBench/issues/21) | ML-DSA with pqm4's Cortex-M4 code | help wanted |
-| [22](https://github.com/Quantumx-fn/QxBench/issues/22) | Verify an image too large for RAM | help wanted |
-| [23](https://github.com/Quantumx-fn/QxBench/issues/23) | First cycle counts on a real RISC-V board | help wanted |
-| [24](https://github.com/Quantumx-fn/QxBench/issues/24) | New target, PowerPC 750 | help wanted |
+| # | Problem | Label | Level |
+|---|---|---|---|
+| [4](https://github.com/Quantumx-fn/QxBench/issues/4) | New target, SPARC LEON3 under QEMU | help wanted | Hard |
+| [5](https://github.com/Quantumx-fn/QxBench/issues/5) | First cycle counts on a real Cortex-M4F or M7 board | help wanted | Hard |
+| [6](https://github.com/Quantumx-fn/QxBench/issues/6) | SLH-DSA verification stack on a small core | help wanted | Medium |
+| [12](https://github.com/Quantumx-fn/QxBench/issues/12) | Ed25519 verification as the classical baseline | good first issue | Medium |
+| [13](https://github.com/Quantumx-fn/QxBench/issues/13) | ML-DSA verification on RISC-V | good first issue | Medium |
+| [14](https://github.com/Quantumx-fn/QxBench/issues/14) | New target, Cortex-M7 under QEMU | good first issue | Medium |
+| [15](https://github.com/Quantumx-fn/QxBench/issues/15) | Unit tests for the Python tools | good first issue | Easy |
+| [16](https://github.com/Quantumx-fn/QxBench/issues/16) | validate.py accepts records the schema rejects | good first issue | Easy |
+| [17](https://github.com/Quantumx-fn/QxBench/issues/17) | Script that builds a results file from a run | good first issue | Medium |
+| [18](https://github.com/Quantumx-fn/QxBench/issues/18) | Record read only data and static RAM | good first issue | Medium |
+| [19](https://github.com/Quantumx-fn/QxBench/issues/19) | Add FN-DSA and the shorter LMS sets to the simulator | good first issue | Easy |
+| [20](https://github.com/Quantumx-fn/QxBench/issues/20) | XMSS verification on the Cortex-M4F | help wanted | Hard |
+| [21](https://github.com/Quantumx-fn/QxBench/issues/21) | ML-DSA with pqm4's Cortex-M4 code | help wanted | Hard |
+| [22](https://github.com/Quantumx-fn/QxBench/issues/22) | Verify an image too large for RAM | help wanted | Hard |
+| [23](https://github.com/Quantumx-fn/QxBench/issues/23) | First cycle counts on a real RISC-V board | help wanted | Hard |
+| [24](https://github.com/Quantumx-fn/QxBench/issues/24) | New target, PowerPC 750 | help wanted | Hard |
 
 The first one, ML-DSA verification on the Cortex-M4F, was solved by [sayakdattagupta](https://github.com/sayakdattagupta) in [#8](https://github.com/Quantumx-fn/QxBench/pull/8). LMS on the same core came from [sakcham-goyal](https://github.com/sakcham-goyal) in [#10](https://github.com/Quantumx-fn/QxBench/pull/10). Both sets of numbers are under First results. The results table came from [gbalaji1244-beep](https://github.com/gbalaji1244-beep) in [#11](https://github.com/Quantumx-fn/QxBench/pull/11), and the manifest mode from [sankariganesh](https://github.com/sankariganesh) in [#9](https://github.com/Quantumx-fn/QxBench/pull/9).
 
 Comment on one to take it, or open an issue for a new target or implementation. Every result needs the implementation's repository and commit, the compiler and flags, and for cycles the board, clock and cache state.
+
+### Social Winter of Code 2027
+
+QxBench is a project in [Social Winter of Code](https://www.swoc.in/projects) 2027. Open problems for it carry the label [`SWoC27`](https://github.com/Quantumx-fn/QxBench/issues?q=is%3Aissue+state%3Aopen+no%3Aassignee+label%3ASWoC27) and one level: `Easy` (20 points), `Medium` (30) or `Hard` (40).
+
+Comment on an issue before you start, and name it in your pull request. After the merge a maintainer puts `SWoC27` and the level on the pull request, which is what SWoC counts. Pull requests merged from 1 January to 30 March 2027 count, and you need to be registered with SWoC.
 
 QxBench is maintained by the Zorqa team at QuantumX. Apache License 2.0.
