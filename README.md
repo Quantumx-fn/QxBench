@@ -34,6 +34,12 @@ python3 sim/passbudget.py
 
 Add `--manifest` to compare signing every command with signing one manifest of their hashes.
 
+Run the Python tool unit tests (standard library only, no cross compiler or QEMU):
+
+```
+make check
+```
+
 ## First results
 
 ML-DSA verification with [mldsa-native](https://github.com/pq-code-package/mldsa-native) v2.1.0 on the Cortex-M4F (QEMU `mps2-an386`, GCC `-Os`), built for verification only. Stack is the peak during one verification, and code is the `.text` the verify path keeps.
